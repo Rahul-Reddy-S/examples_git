@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siyi A2 Mini Camera - Live Stream</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Siyi A2 Mini Camera Control</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">Connection:</span>
+                    <span id="connection-status" class="status-value disconnected">Disconnected</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">FPS:</span>
+                    <span id="fps-status" class="status-value">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Zoom:</span>
+                    <span id="zoom-status" class="status-value">1.0x</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="video-container">
+                <img id="video-stream" src="{{ url_for('video_feed') }}" alt="Camera Stream">
+                <div class="video-overlay">
+                    <div class="crosshair"></div>
+                    <div class="gimbal-info">
+                        <span>Yaw: <span id="yaw-value">0</span>°</span>
+                        <span>Pitch: <span id="pitch-value">0</span>°</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="control-section">
+                    <h3>Gimbal Control</h3>
+                    <div class="gimbal-joystick">
+                        <div class="joystick-container" id="joystick">
+                            <div class="joystick-base">
+                                <div class="joystick-stick" id="joystick-stick"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" id="center-btn">Center</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Zoom Control</h3>
+                    <div class="zoom-controls">
+                        <button class="btn btn-primary" id="zoom-out-btn">-</button>
+                        <input type="range" id="zoom-slider" min="10" max="60" value="10" step="1">
+                        <button class="btn btn-primary" id="zoom-in-btn">+</button>
+                    </div>
+                    <div class="zoom-presets">
+                        <button class="btn btn-small" data-zoom="1.0">1x</button>
+                        <button class="btn btn-small" data-zoom="2.0">2x</button>
+                        <button class="btn btn-small" data-zoom="4.0">4x</button>
+                        <button class="btn btn-small" data-zoom="6.0">6x</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Camera Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="photo-btn">📷 Photo</button>
+                        <button class="btn btn-danger" id="record-btn">⏺ Record</button>
+                        <button class="btn btn-secondary" id="focus-btn">🎯 Focus</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Keyboard Shortcuts</h3>
+                    <div class="shortcuts">
+                        <div class="shortcut-item">
+                            <kbd>↑ ↓ ← →</kbd> <span>Gimbal Control</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>+ -</kbd> <span>Zoom In/Out</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>C</kbd> <span>Center Gimbal</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Space</kbd> <span>Take Photo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
